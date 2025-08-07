@@ -46,7 +46,6 @@ class AcmeIssuingService(Service):
     :param responders: Challenge responders.  Usually only one responder is
         needed; if more than one responder for the same type is provided, only
         the first will be used.
-    :param str email: An (optional) email address to use during registration.
     :param ~datetime.timedelta check_interval: How often to check for expiring
         certificates.
     :param ~datetime.timedelta reissue_interval: If a certificate is expiring
@@ -68,7 +67,6 @@ class AcmeIssuingService(Service):
     _client = attr.ib()
     _clock = attr.ib()
     _responders = attr.ib()
-    _email = attr.ib(default=None)
     check_interval = attr.ib(default=timedelta(days=1))
     reissue_interval = attr.ib(default=timedelta(days=30))
     panic_interval = attr.ib(default=timedelta(days=15))
@@ -279,7 +277,7 @@ class AcmeIssuingService(Service):
             self._timer_service.clock = self._clock
             self._timer_service.startService()
 
-        return self._client.start(email=self._email).addCallback(cb_start)
+        return self._client.start().addCallback(cb_start)
 
     def startService(self):
         """
