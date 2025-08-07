@@ -11,7 +11,7 @@ def read(*parts):
 
 
 setup(
-    version='2.0.0+chevah.1',
+    version='2.0.0+chevah.2',
     name='txacme',
     description='ACME protocol implementation for Twisted',
     license='Expat',
